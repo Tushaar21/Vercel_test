@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
+    "@vercel/speed-insights": "^2.1.1",
     "lucide-react": "^0.556.0",
     "motion": "^12.23.25",
     "next": "^16.5.0",
