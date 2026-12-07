@@ -1,5 +1,5 @@
 import HomePageButton from "../Routing/HomePageButton";
-import SuperPage from "../Routing/AboutUs";
+import SuperPage from "../Routing/ProjectsRout";
 import SignInPopover from "./SignInPopover";
 
 export default function NavigationBar(){

@@ -34,7 +34,7 @@ const projects = [
 ]
 
 
-export default function About() {
+export default function Projects() {
     return (<>
         <h1 className="text-3xl font-bold flex h-20 items-center place-content-center">Blender projects here</h1>
         <div className=" bg-blue-50">
