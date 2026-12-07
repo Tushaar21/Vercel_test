@@ -20,7 +20,7 @@ export default function SignInPopover() {
       {/* Popover / Modal */}
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-white rounded-lg shadow-lg p-8 w-96">
+          <div className="bg-white rounded-lg shadow-lg p-8 w-11/12 max-w-96">
             <h2 className="text-2xl font-bold mb-4 text-center">Sign In</h2>
 
             <form className="flex flex-col gap-4">

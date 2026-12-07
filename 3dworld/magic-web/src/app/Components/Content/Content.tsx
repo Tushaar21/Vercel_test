@@ -8,8 +8,8 @@ export default function Content(){
     return <div className="flex flex-col">
 
         {/* Hero Section */}
-        <div className=" h-96 flex flex-row px-4 py-4">
-            <div className="bg-black flex-1 text-green-300 text-8xl font-bold place-content-center"><AnonymizedTitle/></div>
+        <div className=" md:h-96 flex flex-col md:flex-row px-4 py-4">
+            <div className="bg-black flex-1 text-green-300 md:text-8xl font-bold place-content-center"><AnonymizedTitle/></div>
             <div className=" flex-1"> <video src="/animations/output.webm"
             autoPlay
             loop
@@ -19,7 +19,7 @@ export default function Content(){
         </div>
 
         {/* Ticket Section */}
-        <div className="h-96 items-center justify-center flex bg-white">
+        <div className="h-96 items-center justify-center flex bg-white scale-75 md:scale-100">
             <div className="bg-amber-300 h-40 w-80 text-black rounded-2xl font-sans text-5xl font-bold flex items-center justify-center drop-shadow-lg z-0">
                 <div className="border-2 border-black h-3/4 w-4/5 rounded-lg flex items-center justify-center scale-105 gap-0.5 mr-5">
                     <div className="h-full border-black border-2 mx-1"></div>
@@ -37,7 +37,7 @@ export default function Content(){
 
         {/* Features Section */}
         <div>
-            <div className="bg-black h-96 flex">
+            <div className="bg-black md:h-96 flex flex-col md:flex-row">
                 <div className="flex-1 bg-white px-4 ">
                     <div className="flex pt-2"><h1 className="text-3xl font-bold p-4 text-black rounded-t-md border-t-2 border-r-2 border-l-2 z-0">
                         MagicDA
@@ -64,14 +64,14 @@ export default function Content(){
                     <div className="flex-1 hover:underline">
                         <h1 className="text-3xl font-bold font-mono text-center flex-1">try it</h1>
                         <div className="place-items-center justify-center flex-1 h-60">
-                           <Database className="w-72 h-72 text-white" />
+                           <Database className="w-32 h-32 md:w-72 md:h-72 text-white" />
                         </div>
                         </div>
                         <div className="bg-white p-0.5"></div>
                     <div className="flex-1 hover:underline">
                         <h1 className="text-3xl font-bold font-mono text-center">Accesess API</h1>
                         <div className="place-items-center justify-center flex-1 h-60">
-                            <Plug className="w-72 h-72 text-white" />
+                            <Plug className="w-32 h-32 md:w-72 md:h-72 text-white" />
                         </div>
                     </div>
                 </div>

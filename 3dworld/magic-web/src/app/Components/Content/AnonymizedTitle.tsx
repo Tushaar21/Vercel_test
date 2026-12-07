@@ -23,7 +23,7 @@ export default function AnonymizedTitle() {
       speed={100}
       maxIterations={10}
       revealDirection="center"
-      className="text-green-300 text-8xl font-bold"
+      className="text-green-300 text-5xl md:text-8xl font-bold"
       encryptedClassName="opacity-80"
     />
   );
