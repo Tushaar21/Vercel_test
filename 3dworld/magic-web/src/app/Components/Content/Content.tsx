@@ -1,7 +1,4 @@
-import { svg } from "motion/react-client";
-import TryIt from "../Routing/TryOutArea";
 import AnonymizedTitle from "./AnonymizedTitle";
-import Image from "next/image";
 import { Database, Plug } from "lucide-react";
 
 export default function Content(){
