@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 
 const FALLBACK = "https://softsmart.co.za/wp-content/uploads/2018/06/image-not-found-1038x576.jpg";
 
@@ -38,37 +38,46 @@ export default function Projects() {
     const [selected, setSelected] = useState<(typeof projects)[number] | null>(null);
     const [imgIndex, setImgIndex] = useState(0);
 
-    const next = () => setImgIndex((i) => (i + 1) % selected!.images.length);
-    const prev = () => setImgIndex((i) => (i - 1 + selected!.images.length) % selected!.images.length);
+    const [zoom, setZoom] = useState<string | null>(null); // null = not zoomed, otherwise the zoom point, e.g. "30% 60%"
+
+    const next = () => { setZoom(null); setImgIndex((i) => (i + 1) % selected!.images.length); };
+    const prev = () => { setZoom(null); setImgIndex((i) => (i - 1 + selected!.images.length) % selected!.images.length); };
+
+    // where the cursor is inside the image area, as percentages
+    const cursorPos = (e: MouseEvent<HTMLDivElement>) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        return `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+    };
 
     return (
-        <div className="relative min-h-screen font-mono text-white">
+        <div className="relative min-h-screen font-mono text-white pb-10">
 
             {/* background: fixed to the screen, so it always fills it */}
             <div className="fixed inset-0 z-0 overflow-hidden">
                 <video
-                    className="w-full h-full object-cover blur-md scale-110"
+                    className="w-full h-full object-cover blur-md scale-110 scheme-dark"
                     src="/video/Background.mp4"
                     autoPlay loop muted playsInline
+                    ref={(v) => { if (v) { v.defaultPlaybackRate = 0.5; v.playbackRate = 0.5; } }}
                 />
                 <div className="absolute inset-0 bg-black/40" />
             </div>
 
             {/* content, in front of the background */}
             <div className="relative z-10">
-                <h1 className="text-3xl font-bold flex h-20 items-center justify-center text-center px-4">
-                    Blender projects here
+                <h1 className="text-3xl font-bold flex h-20 items-center text-center px-4">
+                    BLENDER PROJECTS
                 </h1>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 p-4 text-2xl font-bold">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 p-2 text-2xl font-bold px-4">
                     {projects.map((project) => (
                         <div
                             key={project.title}
                             className="w-full cursor-pointer"
-                            onClick={() => { setSelected(project); setImgIndex(0); }}
+                            onClick={() => { setSelected(project); setImgIndex(0); setZoom(null); }}
                         >
                             <div
-                                className="border-2 rounded-xl w-full h-56 bg-cover bg-center"
+                                className="border-2 rounded-lg w-full h-96 bg-cover bg-center"
                                 style={{ backgroundImage: `url("${project.images[0]}")` }}
                             />
                             <h2 className="text-2xl font-bold mt-2">{project.title}</h2>
@@ -82,31 +91,42 @@ export default function Projects() {
             {selected && (
                 <div
                     className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center"
-                    onClick={() => setSelected(null)}
+                    onMouseDown={(e) => e.target === e.currentTarget && setSelected(null)} // only when the press starts on the backdrop, so resizing never closes it
                 >
+                    {/* no fixed height: the image decides it. resize-x adds a drag handle (bottom-right) to change the width */}
                     <div
-                        className="bg-white text-black font-mono rounded-xl flex flex-col md:flex-row w-[95vw] max-w-5xl h-[85vh] md:h-[70vh] overflow-hidden"
+                        className="bg-white text-black font-mono rounded-xl flex flex-col md:flex-row w-[95vw] max-w-[95vw] min-w-80 md:w-[70vw] resize-x overflow-hidden"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* image: top on mobile, left on desktop */}
-                        <div className="relative w-full md:w-2/3 h-1/2 md:h-full bg-black flex items-center justify-center">
-                            <img
-                                src={selected.images[imgIndex]}
-                                alt={selected.title}
-                                className="max-w-full max-h-full object-contain"
-                            />
-                            <button onClick={prev} className="absolute left-2 text-white text-4xl px-3">‹</button>
-                            <button onClick={next} className="absolute right-2 text-white text-4xl px-3">›</button>
+                        <div className="relative w-full md:w-2/3">
+                            {/* click to zoom in at the cursor, move to look around, click again to zoom out */}
+                            <div
+                                className={`overflow-hidden ${zoom ? "cursor-zoom-out" : "cursor-zoom-in"}`}
+                                onClick={(e) => setZoom(zoom ? null : cursorPos(e))}
+                                onMouseMove={(e) => zoom && setZoom(cursorPos(e))}
+                            >
+                                <img
+                                    src={selected.images[imgIndex]}
+                                    alt={selected.title}
+                                    className="block w-full h-auto transition-transform duration-200"
+                                    style={zoom ? { transform: "scale(2.5)", transformOrigin: zoom } : undefined}
+                                />
+                            </div>
+                            <button onClick={prev} className="absolute left-2 top-1/2 -translate-y-1/2 text-white text-4xl px-3">‹</button>
+                            <button onClick={next} className="absolute right-2 top-1/2 -translate-y-1/2 text-white text-4xl px-3">›</button>
                         </div>
 
-                        {/* text: bottom on mobile, right on desktop */}
-                        <div className="relative w-full md:w-1/3 h-1/2 md:h-full p-6 overflow-y-auto">
-                            <button onClick={() => setSelected(null)} className="absolute top-2 right-4 text-2xl">✕</button>
-                            <h2 className="text-2xl font-bold mb-2">{selected.title}</h2>
-                            <p>{selected.description}</p>
-                            <p className="mt-4 text-sm text-gray-500">
-                                {imgIndex + 1} / {selected.images.length}
-                            </p>
+                        {/* text: bottom on mobile, right on desktop. On desktop it scrolls inside the image's height instead of stretching the popover */}
+                        <div className="relative w-full md:w-1/3">
+                            <div className="md:absolute md:inset-0 p-6 overflow-y-auto">
+                                <button onClick={() => setSelected(null)} className="absolute top-2 right-4 text-2xl">✕</button>
+                                <h2 className="text-2xl font-bold mb-2">{selected.title}</h2>
+                                <p>{selected.description}</p>
+                                <p className="mt-4 text-sm text-gray-500">
+                                    {imgIndex + 1} / {selected.images.length}
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
