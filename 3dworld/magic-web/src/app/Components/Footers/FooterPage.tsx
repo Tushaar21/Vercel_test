@@ -8,9 +8,7 @@ export default function FooterPage(){
             <p className="pt-4">MDA is a tool that allows you to anonymize your data</p>
         </div>
 
-        <div className="flex-1 "></div>
-
-        <div className="flex-1 right-0">
+        <div className="px-4">
             <h1 className="text-3xl pt-4">Socials:</h1>
             <div className=" flex flex-row pt-4 text-white">
                 <div className="pt-2"><SiFacebook/></div>

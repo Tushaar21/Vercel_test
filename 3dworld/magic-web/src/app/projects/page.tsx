@@ -77,7 +77,7 @@ export default function Projects() {
                             onClick={() => { setSelected(project); setImgIndex(0); setZoom(null); }}
                         >
                             <div
-                                className="border-2 rounded-lg w-full h-96 bg-cover bg-center"
+                                className="rounded-lg w-full h-96 bg-cover bg-center"
                                 style={{ backgroundImage: `url("${project.images[0]}")` }}
                             />
                             <h2 className="text-2xl font-bold mt-2">{project.title}</h2>
@@ -95,7 +95,7 @@ export default function Projects() {
                 >
                     {/* no fixed height: the image decides it. resize-x adds a drag handle (bottom-right) to change the width */}
                     <div
-                        className="bg-white text-black font-mono rounded-xl flex flex-col md:flex-row w-[95vw] max-w-[95vw] min-w-80 md:w-[70vw] resize-x overflow-hidden"
+                        className="bg-white text-black font-mono rounded-lg flex flex-col md:flex-row w-[95vw] max-w-[95vw] min-w-80 md:w-[70vw] resize-x overflow-hidden"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* image: top on mobile, left on desktop */}
@@ -115,6 +115,18 @@ export default function Projects() {
                             </div>
                             <button onClick={prev} className="absolute left-2 top-1/2 -translate-y-1/2 text-white text-4xl px-3">‹</button>
                             <button onClick={next} className="absolute right-2 top-1/2 -translate-y-1/2 text-white text-4xl px-3">›</button>
+
+                            {/* one dot per image; the current one is solid white. Click a dot to jump to that image */}
+                            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2">
+                                {selected.images.map((src, i) => (
+                                    <button
+                                        key={src}
+                                        onClick={() => { setZoom(null); setImgIndex(i); }}
+                                        aria-label={`Image ${i + 1}`}
+                                        className={`size-2.5 rounded-full ${i === imgIndex ? "bg-white" : "bg-white/40"}`}
+                                    />
+                                ))}
+                            </div>
                         </div>
 
                         {/* text: bottom on mobile, right on desktop. On desktop it scrolls inside the image's height instead of stretching the popover */}
@@ -123,9 +135,6 @@ export default function Projects() {
                                 <button onClick={() => setSelected(null)} className="absolute top-2 right-4 text-2xl">✕</button>
                                 <h2 className="text-2xl font-bold mb-2">{selected.title}</h2>
                                 <p>{selected.description}</p>
-                                <p className="mt-4 text-sm text-gray-500">
-                                    {imgIndex + 1} / {selected.images.length}
-                                </p>
                             </div>
                         </div>
                     </div>
